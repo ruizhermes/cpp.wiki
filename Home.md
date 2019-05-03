@@ -47,7 +47,7 @@ cout << "\n";
 ### Memory allocation and Deallocation (heap memory)
 
 It is good practice to de-allocate the memory used by the pointer
-```
+
 `
     int *p2 = new int[5];
 
@@ -59,4 +59,3 @@ It is good practice to de-allocate the memory used by the pointer
     delete []p2;
     p = nullptr;
 `
-```
