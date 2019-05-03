@@ -46,7 +46,8 @@ cout << "\n";
 
 ### Memory allocation and Deallocation (heap memory)
 
-It is good practice to de-allocate the memory used by the pointer
+It is good practice to de-allocate the memory used by the pointer  
+This memory is in the **heap** and needs to be freed.
 
 ```C++
     int *p2 = new int[5];
