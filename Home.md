@@ -1,5 +1,5 @@
 Welcome to the C_plus_plus wiki!
-## Arrays
+## 1D Arrays
 ### Declaring Arrays and Initialization
 ```
 dataType Name[size];
@@ -9,4 +9,13 @@ example:
 ```
 int   iArray[5] = {1, 2, 5, 7, 9}
 float fArray[5] = {1.2, 3.5, 4.2}
+```
+## 2D arrays 
+### Declaring 2D Arrays
+```
+dataType Name[row_size][col_size] = { {row initi}, {col_init} };
+```
+example
+```
+int iArray2D[2][3] = { {2, 5, 9}, {6, 9, 15} };
 ```
