@@ -57,6 +57,6 @@ This memory is in the **heap** and needs to be freed.
 
     cout << p2[1] << endl;
     
-    delete []p2;
+    delete []p2; //freeing the memory used by pointer p2
     p = nullptr;
 ```
