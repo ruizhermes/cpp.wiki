@@ -43,3 +43,20 @@ cout << " *p value: " << *p << endl;
 cout << "\n";
 
 ```
+
+### Memory allocation and Deallocation (heap memory)
+
+It is good practice to de-allocate the memory used by the pointer
+```
+`
+    int *p2 = new int[5];
+
+    p2[0] = 12;
+    p2[1] = 13;
+
+    cout << p2[1] << endl;
+    
+    delete []p2;
+    p = nullptr;
+`
+```
