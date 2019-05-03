@@ -6,7 +6,7 @@ dataType Name[size];
 dataType Name[size] = { initializtion }
 ```
 example:
-```
+```C++
 int   iArray[5] = {1, 2, 5, 7, 9}
 float fArray[5] = {1.2, 3.5, 4.2}
 ```
@@ -16,7 +16,7 @@ float fArray[5] = {1.2, 3.5, 4.2}
 dataType Name[row_size][col_size] = { {row initi}, {col_init} };
 ```
 example
-```
+```C++
 int iArray2D[2][3] = { {2, 5, 9}, {6, 9, 15} };
 ```
 
@@ -24,7 +24,7 @@ int iArray2D[2][3] = { {2, 5, 9}, {6, 9, 15} };
 ## Pointers
 ### Declaring and Initializing Pointers
 
-```
+```C++
 int x = 10;
 int *p;
 p = &x;
