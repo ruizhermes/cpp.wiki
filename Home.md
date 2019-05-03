@@ -1,9 +1,10 @@
 Welcome to the C_plus_plus wiki!
 ## Arrays
 ### Declaring Arrays and Initialization
-
-int iArray[size];
-
+```
+dataType Name[size];
+dataType Name[size] = { initializtion }
+```
 example:
 
 int iArray[5] = {1, 2, 5, 7, 9}
