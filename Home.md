@@ -24,7 +24,7 @@ int iArray2D[2][3] = { {2, 5, 9}, {6, 9, 15} };
 ## Pointers
 ### Declaring and Initializing Pointers
 
-'''
+```
 int x = 10;
 int *p;
 p = &x;
@@ -42,4 +42,4 @@ cout << "\n";
 cout << " *p value: " << *p << endl;
 cout << "\n";
 
-'''
+```
