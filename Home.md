@@ -25,21 +25,21 @@ int iArray2D[2][3] = { {2, 5, 9}, {6, 9, 15} };
 ### Declaring and Initializing Pointers
 
 '''
-   int x = 10;
-    int *p;
-    p = &x;
+int x = 10;
+int *p;
+p = &x;
 
-    cout << " x value : " << x  << endl;
+cout << " x value : " << x  << endl;
 
-    cout << "\n\n";
-    cout << " x addr  : " << &x << endl;
-    cout << " p value : " << p  << endl;
+cout << "\n\n"
+cout << " x addr  : " << &x << endl;
+cout << " p value : " << p  << endl;
 
-    cout << "\n";
-    cout << " p ddr   : " << &p << endl;
+cout << "\n";
+cout << " p ddr   : " << &p << endl;
     
-    cout << "\n";
-    cout << " *p value: " << *p << endl;
-    cout << "\n";
+cout << "\n";
+cout << " *p value: " << *p << endl;
+cout << "\n";
 
 '''
