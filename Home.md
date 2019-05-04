@@ -168,7 +168,7 @@ myType GetMax( myType a, myType b)
 }
  
 template<class T>
-T max(T x, T y)
+T maxValue(T x, T y)
 {
     if(x > y)
         return x;
@@ -178,8 +178,8 @@ T max(T x, T y)
 
 int main()
 {
-    int   c = max(10, 5);
-    float d = max(10.5f, 4.3f);
+    int   c = maxValue(10, 5);
+    float d = maxValue(10.5f, 4.3f);
     
     int i=5;
     int j=6;
