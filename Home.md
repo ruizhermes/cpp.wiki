@@ -164,7 +164,7 @@ Examples:
 template<class myType>
 myType GetMax( myType a, myType b)
 {
-    return (a > b? a:b);
+    return (a > b)? a:b;
 }
  
 template<class T>
@@ -174,5 +174,21 @@ T max(T x, T y)
         return x;
     else
         return y;
+}
+
+int main()
+{
+    int   c = max(10, 5);
+    float d = max(10.5f, 4.3f);
+    
+    int i=5;
+    int j=6;
+    float l = 10.3, m = 2.3;
+    int k, r;
+    
+    k = GetMax<int>(i,j);
+    r = GetMax<float>(l,m);
+
+    return 0;
 }
 ```
