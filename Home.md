@@ -60,3 +60,16 @@ This memory is in the **heap** and needs to be freed.
     delete []p2; //freeing the memory used by pointer p2
     p = nullptr;
 ```
+
+## Functions
+### Function Declaration and use
+
+A function in C++ has the following format:
+
+```
+**return_type Function_Name( Parameter_List){**
+
+return <value>
+
+**}**
+```
