@@ -68,8 +68,9 @@ A function in C++ has the following format:
 
 ```
 **return_type Function_Name( Parameter_List){**
+    **do something inside the funtion **
 
-return <value>
 
-**}**
+    **return <value>**
+}
 ```
