@@ -80,11 +80,10 @@ Example:
 
 ```C++
 
-include <iostream>
+#include <iostream>
 using namespace std;
 
 // Declaring function Prototype 
-
 int add_integers(int, int);
 
 int main()
@@ -93,10 +92,8 @@ int main()
     int y = 20;
     int z = 0;
 
-    // calling the function 
-    
+    // calling the function    
     z = add_integers(x, y);
-
 
     cout << " Adding x and y results in: " << z << endl;
 
@@ -104,7 +101,6 @@ int main()
 }
 
 // Declaring the functions below the main()
-
 int add_integers(int x, int y)
 {
     return x + y;
