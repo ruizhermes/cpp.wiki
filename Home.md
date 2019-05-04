@@ -75,3 +75,46 @@ return_type Function_Name( Parameter_List)
        return <value>
 }
 ```
+
+Example:
+
+```C++
+
+include <iostream>
+using namespace std;
+
+
+// Declaring function Prototype 
+
+
+int add_integers(int, int);
+
+
+
+int main()
+{
+    int x = 10; 
+    int y = 20;
+    int z = 0;
+
+    // calling the function 
+    
+    z = add_integers(x, y);
+
+
+    cout << " Adding x and y results in: " << z << endl;
+
+    return 0;
+}
+
+
+
+// Declaring the functions below the main()
+
+
+int add_integers(int x, int y)
+{
+    return x + y;
+}
+
+```
