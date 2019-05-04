@@ -149,3 +149,30 @@ int add(int x, int y)
 }
 
 ```
+
+### Function Template
+Function templates are functions that can operate with **generic types**
+
+Format:
+```
+template<class identifier> 
+function declaration
+```
+
+Examples:
+```C++
+template<class myType>
+myType GetMax( myType a, myType b)
+{
+    return (a > b? a:b);
+}
+ 
+template<class T>
+T max(T x, T y)
+{
+    if(x > y)
+        return x;
+    else
+        return y;
+}
+```
