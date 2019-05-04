@@ -62,7 +62,7 @@ This memory is in the **heap** and needs to be freed.
 ```
 
 ## Functions
-### Function Declaration and use
+### Function Declaration and Use
 
 A function in C++ has the following format:
 
@@ -105,4 +105,47 @@ int add_integers(int x, int y)
 {
     return x + y;
 }
+```
+
+### Function Overloading
+
+Multiple functions can have the same name but they will be chosen when called from the main() function via the number of arguments and argument data types.
+
+```C++
+
+#include <iostream>
+using namespace std;
+
+// Function Overloading examples
+float add(float, float);
+float add(float, float, float);
+int   add(int, int);
+
+int main()
+{
+
+    // Function overloading example 
+    cout << "sum of 2 floats is: " << add(2.5f, 1.2f) << endl;
+    cout << "sum of 3 floats is: " << add(2.5f, 1.2f, 1.1f) << endl;
+    cout << "sum of 2 integer is: " << add(2, 2) << endl;
+
+    return 0;
+}
+
+// Declaring the functions below the main()
+float add(float x, float y)
+{
+    return x + y;
+}
+
+float add(float x, float y, float z)
+{
+    return x + y + z;
+}
+
+int add(int x, int y)
+{
+    return x + y;
+}
+
 ```
