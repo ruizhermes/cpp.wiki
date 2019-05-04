@@ -83,13 +83,9 @@ Example:
 include <iostream>
 using namespace std;
 
-
 // Declaring function Prototype 
 
-
 int add_integers(int, int);
-
-
 
 int main()
 {
@@ -107,14 +103,10 @@ int main()
     return 0;
 }
 
-
-
 // Declaring the functions below the main()
-
 
 int add_integers(int x, int y)
 {
     return x + y;
 }
-
 ```
