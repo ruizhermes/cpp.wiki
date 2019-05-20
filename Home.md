@@ -208,3 +208,59 @@ class className
         // Methods
 };
 ```
+
+## STL 
+### Vectors
+
+Vectors are like arrays but dynamic. Their size can be increase or reduce depending on the current needs. 
+
+```C++
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+
+int main(){
+
+    vector<int> v = {10, 20, 30, 40};
+
+    cout<<"Initial Vector"<<endl;
+    cout<<"[ ";
+    for(int x: v){
+        cout<< x << " " ;
+    }
+    cout<<" ]";
+    cout <<"\n\n";
+    
+    // Adding elements to the end of the vector
+    cout<<"Adding elements to the vector"<<endl;
+    v.push_back(50);
+    v.push_back(60);
+
+    cout<<"[ ";
+    for(int x: v){
+        cout<<x << " " ;
+    }
+    cout<<" ]";
+    cout <<"\n\n";
+    
+    // Removing elements of the array
+    // The elements are removed from the back of the vector
+    // THe last element should be removed [ 60 ] from this example
+    cout<<"Removing elements from the vector\nlast element is removed"<<endl;
+    v.pop_back();
+    
+    cout<<"[ ";
+    for(int x: v){
+        cout<<x << " " ;
+    }
+    cout<<" ]";
+    cout <<"\n\n";
+
+
+
+    return 0;
+}
+
+```
