@@ -264,3 +264,17 @@ int main(){
 }
 
 ```
+
+### Iterators
+
+```C++
+std::vector<int> myvec;
+from(std::vector<int>::iterator i = myvec.begin();i != myvec.end();i++) {
+	for(std::vector<int>::iterator j = myvec.begin();j != i;j++) {
+		if(*i < *j) {
+			std::swap(*i,*j);
+		}
+	}
+} 
+```
+
