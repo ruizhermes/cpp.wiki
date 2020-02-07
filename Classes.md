@@ -13,4 +13,4 @@ class className
         // Methods
 };
 ```
-private, protected, and public are the access specifiers of the class
+**private**, **protected**, and **public** are the access specifiers of the class
