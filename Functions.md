@@ -13,7 +13,7 @@ return_type Function_Name( Parameter_List)
 }
 ```
 
-Example:
+Example: Simple implementation of a function that adds 2 integers. 
 
 ```C++
 
