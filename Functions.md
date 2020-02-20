@@ -1,13 +1,13 @@
 ## Functions
 ### Function Declaration and Use
 
-A function in C++ has the following format:
+A **function** is a named sequence of statements and it can return a result. A function in C++ has the following format:
 
 ```
 return_type Function_Name( Parameter_List)
 {
     
-       do something inside the funtion
+       do something inside the function
 
        return <value>
 }
@@ -43,6 +43,15 @@ int add_integers(int x, int y)
     return x + y;
 }
 ```
+**Why writing functions?**
+
+Writing functions is desirable when we want to separate computations with a name. Doing so:
+- Makes the computation logically separate.
+- Makes the program text clearer (by naming the computation)
+- The function can be used in more than one place. 
+- Easy testing and debugging
+
+Programs are easy to write and understand if each function performs a single logical action. 
 
 ### Function Overloading
 
