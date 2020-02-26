@@ -178,3 +178,106 @@ Expected: true
 [  FAILED  ] 1 test, listed below:
 [  FAILED  ] TestName2.Subtest_1
 ```
+
+## Assertions
+
+Assertion | Non-Fatal Failure | Fatal Failure
+----------|-------------------|---------------
+Equal     | EXPECT_EQ(..)     | ASSERT_EQ(..)
+NoT Equal | EXPECT_NE(..)     | ASSERT_NE(..)
+Less Than | EXPECT_LT(..)     | ASSERT_LT(..)
+LessThanEqual | EXPECT_LE(..) | ASSERT_LE(..)
+Greater Than  | EXPECT_GT(..) | ASSERT_GT(..)
+Greater Than Equal | EXPECT_GE(..) | ASSERT_GE(..) 
+
+## Assertions of strings
+
+
+Assertion | Non-Fatal Failure | Fatal Failure
+----------|-------------------|---------------
+String Compare | EXPECT_STREQ(..)     | ASSERT_STREQ(..)
+Not equal      | EXPECT_STRNE(..)     | ASSERT_STRNE(..)
+Case equal     | EXPECT_STRCASEEQ(..) | ASSERT_STRCASEEQ(..)
+Case not equal | EXPECT_STRCASENE(..) | ASSERT_STRCASENE(..)
+
+
+## Writing a Unit Test
+
+Each unit test consist of three things:
+
+- **Arrange** - Arrange everything required to run the Test 
+- **Act** - Run the test
+- **Assert** - Verify the output
+
+The following example shows the three steps to write a **unit Test**
+
+```c++
+TEST(TestName, increment_by_5){
+
+    // Arrange
+    int value = 100;
+    int increment = 5;
+
+    // Act
+    value = value + increment;
+
+    // Assert
+    ASSERT_EQ(value, 105);
+}
+
+TEST(TestName, increment_by_10){
+
+    // Arrange
+    int value = 100;
+    int increment = 10;
+
+    // Act
+    value = value + increment;
+
+    // Assert
+    ASSERT_EQ(value, 110);
+}
+
+int main(int argc, char **argv){
+    testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+}
+```
+
+The code above shows **two independent** test cases 
+
+
+### Example using String
+
+```c++
+#include <iostream>
+#include <gtest/gtest.h>
+
+using namespace std;
+
+class MyClass{
+    string id;
+    
+    public:
+        MyClass(string _id) : id(_id) {}
+        string GetId() { return id; }
+};
+
+TEST(TestName, Subtest_1){
+    
+    //Arrange 
+    MyClass mc("root");
+    
+    // Act
+    string value = mc.GetId();
+
+    // Assert 
+    ASSERT_STREQ(value.c_str(), "root");
+}
+
+int main (int argc, char **argv)
+{
+    testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+}
+```
