@@ -1,6 +1,6 @@
 ## Installing google test in Ubuntu 16.04
 
-To install perform the following commands in the terminal:
+To install gtest perform the following commands in Ubuntu terminal:
 ```
 sudo apt-get install libgtest-dev
 sudo apt-get install cmake
