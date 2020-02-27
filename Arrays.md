@@ -8,12 +8,46 @@ char v[6];    // array of 6 characters
 ```
 dataType Name[size];
 dataType Name[size] = { initializtion }
+dataType Name[]     = { initializtion }
 ```
 example:
 ```C++
 int   iArray[5] = {1, 2, 5, 7, 9}
+int   iArray[]  = {1, 2, 5, 7, 9}  //same as the previous one
 float fArray[5] = {1.2, 3.5, 4.2}
 ```
+
+## Accessing Array elements
+
+Example 1:
+```c++
+void print()
+{
+    int v[] = {0,1,2,3,4,5,6,7,8,9};
+    
+    for (auto x : v)
+        cout << x << '\n';
+
+    for (auto x : {0,1,2,3,4,5,6,7,8,9})
+        cout << x << '\n';     
+}
+```
+
+Example 2:
+
+```c++
+void increment()
+{
+    int v[] = {0,1,2,3,4,5,6,7,8,9};
+    
+    for (auto& x : v)
+        ++x;
+
+}
+```
+
+In example 2 a **reference** is used **(auto& x)**. Keep in mind that a **reference** cannot be made to refer to a different object after its initialization. 
+
 ## 2D arrays 
 ### Declaring 2D Arrays
 ```
