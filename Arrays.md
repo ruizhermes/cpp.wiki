@@ -1,4 +1,8 @@
-Welcome to the C_plus_plus wiki!
+An array of elements of type **char** can be declared like:
+
+```c++
+char v[6];    // array of 6 characters
+``` 
 ## 1D Arrays
 ### Declaring Arrays and Initialization
 ```
