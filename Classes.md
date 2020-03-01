@@ -1,7 +1,8 @@
 ## Classes
 
-Class general format
+- A Class is a user-defined type. It is composed of built-in types, other user-defined types and functions. 
 
+### Class general structure
 ```C++
 class className
 {
