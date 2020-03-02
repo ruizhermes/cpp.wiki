@@ -1,3 +1,5 @@
+An array is a fundamental way of representing a sequence of objects in memory. An array can be allocated statically, on the **stack**, or on the **heap memory**. 
+
 An array of elements of type **char** can be declared like:
 
 ```c++
