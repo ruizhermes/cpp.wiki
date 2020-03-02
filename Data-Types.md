@@ -8,13 +8,25 @@ int iValue;
 ```
 specifies that **iValue** is of type **int**, hence **iValue** is an integer variable. 
 
-## Data type sizes
-```
-bool   ----> 1 byte  (8-bit)
-char   ----> 1 byte  (8-bit) 
-int    ----> 4 bytes (32-bit)
-double ----> 8 bytes (64-bit)
-```
+## Data types
+
+| Data Type | Size (BYTES)       | Range |
+|-----------|--------------------|-------|
+| short int          | 2         | -32,768 to 32,767 | 
+| unsigned short int | 2         | 0 to 65,535 | 
+| int                | 4         | -2,147,483,648 to 2,147,483,647 |
+| unsigned int       | 4         | 0 to 4,294,967,295 |
+| long int           | 4 	 | -2,147,483,648 to 2,147,483,647 |
+| unsigned long int  | 4 	 | 0 to 4,294,967,295 |
+| long long int      | 8 	 | -(2^63) to (2^63)-1 |
+| unsigned long long int  	| 8 	| 0 to 18,446,744,073,709,551,615 |
+| signed char 	     | 1 	| -128 to 127 |
+| unsigned char      | 1 	| 0 to 255 |
+| float 	     | 4 	| |
+| double 	     | 8 	| |
+| long double 	     | 12 	| |
+| wchar_t 	     | 2 or 4 	| 1 wide character |
+
 
 To find the size we can use the function **sizeof()** as in **sizeof(char)**
 
