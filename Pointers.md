@@ -1,10 +1,24 @@
 ## Pointers
-### Declaring and Initializing Pointers
+
+A **pointer** is a variable that contains a memory address. The address is often the location of the variable the pointer is pointing to. 
+
+```
+type *var-name
+```
+
+
+## Declaring and Initializing Pointers
 
 ```C++
 int x = 10;
+int y = 5;
+
+// pointer declaration and initialization
 int *p;
 p = &x;
+
+// or it could be also done in single line as
+int *ip2 = &y;
 
 cout << " x value : " << x  << endl;
 
@@ -21,7 +35,55 @@ cout << "\n";
 
 ```
 
-### Memory allocation and Deallocation (heap memory)
+## Pointer Base Type is Important !!!
+
+The **base type** of a pointer determines the type of data that the compiler assumes the pointer is pointing to. The pointer variables **must always** point to the correct type of data. 
+
+```c++
+int *p;
+double f = 19.99;
+
+p = &f  // ERROR: Cannot assign a double pointer to integer pointer
+```
+
+Although two pointers must have compatible types in order for one to be assigned to another, you can override this restriction (at your own risk) by using a cast:
+
+```c++
+int *p;
+double f;
+
+p = (int *) &f; // Technically OK but not the best practice
+```
+To use a cast for this purpose is questionable, because the base type of a
+pointer determines how the compiler treats the data it points to. In this case, even
+though **p** is actually pointing to a floating-point value, the compiler still **"thinks"**
+that **p** is pointing to an integer. The following code illustrates this issue:
+
+```c++
+#include <iostream>
+using namespace std;
+int main()
+{
+    double x, y;
+    int *p;
+    
+    x = 123.23;
+    p = (int *) &x; // use cast to assign double * to int *
+    y = *p;         // What will this do?
+    
+   cout << y; // What will this print?
+    
+   return 0;
+}
+```
+
+**p** (which is an integer pointer) has been assigned the address of **x**
+(which is a double). Thus, when **y** is assigned the value pointed to by **p**, **y** receives
+only **four bytes of data** (and not the eight required for a double value), because **p** is
+an integer pointer. Therefore, the **cout statement** displays **not 123.23**, but a **garbage
+value** instead.
+
+## Memory allocation and Deallocation (heap memory)
 
 It is good practice to de-allocate the memory used by the pointer  
 This memory is in the **heap** and needs to be freed.
