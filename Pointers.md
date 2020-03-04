@@ -145,6 +145,56 @@ Each time the pointer is either incremented or decremented, it will point to the
 
 `ip = ip + 9` adds an integer to the pointer **ip**. This will make **ip** point to the nineth element of **ip** base type, beyond the one that is currently pointing. Similar analogy is interpreted when subtracting as in `ip = ip - 9` 
 
+Pointers cannot be added between them, but they can subtract one another (if they are of the same type). The remainder will be the number of elements of the base type that **separate** the two pointers.
+
+## Pointers and Arrays
+
+There is a close relationship between pointers and arrays, and frequently a pointer and an array are interchangeable. 
+
+Consider:
+
+```c++
+char str[80];
+char *p1;
+
+p1 = str;
+```
+
+- **p1** is assigned the address of the first element in the **str** array. 
+- Access the elements of the **str** array, can be performed for example by `*(p1+4)` notation, where **4** is added to the pointer to access the 5th element of the array. 
+- Pointer arithmetic can sometimes be faster than array indexing.
+
+**INDIXING A POITNER**
+
+In C++, it is possible to index a pointer as if it were an array. 
+
+```c++
+// Indexing a pointer like an array
+#include <iostream>
+#include <cctype>
+using namespace std;
+
+int main()
+{
+    char str[20] = "hello tom";
+    char *p;
+    int i;
+
+    p = str;
+
+    // now, index p like an array
+    for(i=0; p[i]; i++) 
+        p[i] = toupper(p[i]);
+
+    cout << p; // display the string
+
+    return 0;
+}
+```
+Output:
+```
+HELLO TOM
+```
 
 ## Memory allocation and Deallocation (heap memory)
 
