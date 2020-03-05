@@ -458,3 +458,31 @@ int main(){
 
 }
 ```
+
+Output:
+
+```
+Nintendo 64
+
+vided game   : Stree Fighter 3
+console Name : unknown
+
+vided game   : Stree Fighter 3
+console Name : Play Station 4
+
+Character ID : 27
+Character    : Blanka Ultra
+video Game   : Stree Fighter 3
+Console      : Play Station 4
+
+character ID: 27
+Character   : Blanka Ultra
+Video Game  : Stree Fighter 3
+Console     : Play Station 4
+
+
+character ID: 12
+Character   : Ryo
+Video Game  : Street Figther 3
+Console     : XBox 2
+```
