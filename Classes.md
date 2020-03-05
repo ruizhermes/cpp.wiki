@@ -58,7 +58,13 @@ complex myComplex(3.0);      // one parameter passed to the constructor
 
 ## Constructors
 
-A constructor has the same name as the class and has **not return type**. For example, in the complex number class, there are three constructors. 
+A constructor has the same name as the class and has **not return type**. For example, in the complex number class, there are three constructors.
+
+```c++
+complex(double r, double i); // parameterized constructor
+complex(double r);           // parameterized constructor
+complex();                   // default constructor
+```
 
 There are four types of constructors:
 - Default constructor
@@ -137,4 +143,318 @@ int main()
     return 0;
 }
 
+```
+
+Accessing the the object that the pointer is pointing to is done with the **->** (arrow) operator. **Note to remember** is that when a pointer is incremented or decremented, it is increased or decreased in such a way that  it will always point to the next element of its **base type**. This is the same when a pointer to an object is **incremented**. 
+
+### Example of object to pointer increment/decrement
+
+Simple class definition used to demonstrate the use of a pointer to an object. As it is observed there are many pieces missing from the class such as Constructors and Destructors. 
+```c++
+// Incrementing and decrementing an object pointer.
+#include <iostream>
+using namespace std;
+class P_example {
+    int num;
+public:
+    void set_num(int val) {num = val;}
+    void show_num();
+};
+
+void P_example::show_num()
+{
+cout << num << "\n";
+}
+
+int main()
+{
+
+    P_example ob[2], *p;
+    ob[0].set_num(10); // access objects directly
+    ob[1].set_num(20);
+    
+    p = &ob[0];    // obtain pointer to first element
+    p->show_num(); // show value of ob[0] using pointer
+    
+    p++;           // advance to next object
+    p->show_num(); // show value of ob[1] using pointer
+    
+    p--;           // retreat to previous object
+    p->show_num(); // again show value of ob[0]
+    
+    return 0;
+}
+```
+
+Output:
+
+```
+10
+20
+10
+```
+
+
+## Object References
+
+Similar to other data types, object can be reference in the same way. 
+
+
+## Classes and Inheritance
+
+### Example 1: Simple example of class inheritance 
+
+This example does not implement **constructors**
+```c++
+#include <iostream>
+
+using namespace std;
+
+// console class - Parent class
+class Console{
+    private:
+        string name;
+
+    public:
+        void setConsoleName(string name){
+            this->name = name;
+        }
+
+        string getConsoleName(){
+            return this->name;
+        }
+};
+
+// Video Game class - Inherents from Console 
+
+class Game : public Console{
+    private:
+        string name;
+    
+    public:
+        void setGameName(string name){
+            this->name = name;
+        }
+
+        string getGameName(){
+            return this->name;
+        }
+};
+
+// Specific video game (pokemon, street Fighter etc,,) class
+
+class StreetFighter : public Game{
+    private:
+        int id;
+        string name;
+
+    public:
+        void setCharacterName(string name){
+            this->name = name;
+        }
+
+        string getCharacterName(){
+            return this->name;
+        }
+};
+
+
+
+int main(){
+
+    // Creating Console object (Parent Class)
+    Console console_brand;
+    console_brand.setConsoleName("Nintendo 64");
+
+    cout << console_brand.getConsoleName() << endl << endl;
+
+    // Object with parent class inheritance
+    // The object inherece the setConsoleName() and getConsoleName()
+    Game game_name;
+    game_name.setGameName("Street Fighter 3");
+    game_name.setConsoleName("Play Station 4");
+
+    cout << "vided game   : " << game_name.getGameName()    << endl;
+    cout << "console Name : " << game_name.getConsoleName() << endl; 
+
+
+    // object for video game character: Inherence from Game class, which in turns
+    // inherence from Console class
+
+    StreetFighter blanka;
+    blanka.setCharacterName("blanka");
+    blanka.setGameName("Street Fighter 3");
+    blanka.setConsoleName("Play Station 4");
+
+    cout << "\n";
+    cout << "Character : " << blanka.getCharacterName() << endl;
+    cout << "video Game: " << blanka.getGameName() << endl;
+    cout << "Console   : " << blanka.getConsoleName() << endl;
+
+    return 0;
+
+}
+```
+
+Output:
+
+```
+Nintendo 64
+
+vided game   : Street Fighter 3
+console Name : Play Station 4
+
+Character : blanka
+video Game: Street Fighter 3
+Console   : Play Station 4
+```
+
+
+### Example 2: Simple example of class inheritance with Constructors
+
+```c++
+#include <iostream>
+
+using namespace std;
+
+// console class - Parent class
+class Console{
+    private:
+        string name;
+
+    public:
+        Console(){
+            this->name = "unknown";
+        }
+
+        Console(string name){
+            this->name = name;
+        }
+
+        string getConsoleName(){
+            return this->name;
+        }
+};
+
+// Video Game class - Inherents from Console 
+
+class Game : public Console{
+    private:
+        string name;
+    
+    public:
+
+        Game(){
+            this->name = "unknown";
+        }
+
+        Game(string name){
+            this->name = name;
+        }
+
+        // this constructor will also call the Console constructor 
+        // by passing the parameter that matches one of the parameters in the 
+        // Default Game constructor (e.g. console)
+        Game(string name, string console) : Console(console){
+            this->name = name;
+        }
+
+        string getGameName(){
+            return this->name;
+        }
+};
+
+// Specific video game (pokemon, street Fighter etc,,) class
+
+class StreetFighter : public Game{
+    private:
+        int id;
+        string name;
+
+    public:
+
+        StreetFighter(int id, string name){
+            this->id   = id;
+            this->name = name;
+        }
+
+        StreetFighter(int id, string name, string game): Game(game){
+            this->id   = id;
+            this->name = name;
+        }
+
+        StreetFighter(int id, string name, string game, string console):Game(game, console){
+            this->id   = id;
+            this->name = name;
+        }
+
+
+        string getCharacterName(){
+            return this->name;
+        }
+
+        int getID(){
+            return this->id;
+        }
+
+        void print(){
+            cout << "character ID: " << this->id << endl;
+            cout << "Character   : " << this->name << endl;
+            cout << "Video Game  : " << this->getGameName() << endl;
+            cout << "Console     : " << this->getConsoleName() << endl << endl;
+ 
+        }
+};
+
+
+
+int main(){
+
+    // Creating Console object (Parent Class)
+    Console console_brand("Nintendo 64");
+    //or create object like: (uncomment bolow line)
+    //Console console_brand = Console("Nintendo 64");
+    
+
+    cout << console_brand.getConsoleName() << endl << endl;
+
+    // Object with parent class inheritance
+    // The object inherece the setConsoleName() and getConsoleName()
+    Game game_name = Game("Stree Fighter 3"); 
+   
+
+    cout << "vided game   : " << game_name.getGameName()    << endl;
+    cout << "console Name : " << game_name.getConsoleName() << endl<<endl; 
+
+
+    // USING the overloaded constructor that calls the parent constructor 
+    // Parent constructor : Console
+    Game game_name2 = Game("Stree Fighter 3", "Play Station 4"); 
+
+    cout << "vided game   : " << game_name2.getGameName()    << endl;
+    cout << "console Name : " << game_name2.getConsoleName() << endl;
+    
+    
+    // object for video game character: Inherence from Game class, which in turns
+    // inherence from Console class
+    StreetFighter blanka = StreetFighter(27, "Blanka Ultra", "Stree Fighter 3", "Play Station 4");
+    StreetFighter ryo(12, "Ryo", "Street Figther 3", "XBox 2"); // object creation way 2
+
+    cout << "\n";
+    cout << "Character ID : " << blanka.getID() << endl;
+    cout << "Character    : " << blanka.getCharacterName() << endl;
+    cout << "video Game   : " << blanka.getGameName() << endl;
+    cout << "Console      : " << blanka.getConsoleName() << endl;
+
+
+    // Using the object print() method 
+    cout << endl;
+    blanka.print();
+
+    cout << endl;
+    ryo.print();
+
+    return 0;
+
+}
 ```
