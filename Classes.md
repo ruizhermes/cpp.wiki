@@ -40,8 +40,7 @@ public:
     void imag(double d) { im=d; }
 
     // operators (more methods)
-    complex& operator+=(complex z) { re+=z.re , im+=z.im; return ∗this; } // add to re and im
-                                                                          // and return the result
+    complex& operator+=(complex z) { re+=z.re , im+=z.im; return ∗this; }
     complex& operator−=(complex z) { re−=z.re, im−=z.im; return ∗this; }
     complex& operator∗=(complex); // defined out-of-class somewhere
     complex& operator/=(complex); // defined out-of-class somewhere
@@ -49,3 +48,93 @@ public:
 ```
 
 the **const** specifier on the functions returning the **real** and **imaginary** parts indicate that these functions do not modify the object for which they are called.
+
+Declaring an object of class complex:
+
+```c++
+complex myComplex(2.0, 1.0); // two parameters passed to the constructor
+complex myComplex(3.0);      // one parameter passed to the constructor
+```
+
+## Constructors
+
+A constructor has the same name as the class and has **not return type**. For example, in the complex number class, there are three constructors. 
+
+There are four types of constructors:
+- Default constructor
+- Non- Parameterized constructor 
+- Parameterized constructor
+- Copy constructor
+
+
+## Array of Objects
+
+Array of objects can be created in the same way that an array of any other data type is created. 
+
+### Example
+
+```c++
+class Rectangle{
+    private:
+        int length;
+        int width;
+    public:
+        Rectangle();
+        Rectangle(int l, int w);
+
+        int area(){ return length * width; }
+        int perimeter(){ return 2*(length + width); }
+}
+
+int main(){
+
+    // Declaring array of objects of type Rectangle
+    Rectangle array_rectangles[5];
+
+    return 0;
+}
+```
+
+## Pointers to Objects
+
+The declaration for an **object pointer** is the same as the ones used for any of the common data types (int, float, etc..):
+
+```c++
+class_name obj1(init_parameters);   // class object
+class_name *objPointer;             // object pointer
+
+objPointer = &obj1;
+
+```
+
+### Example 
+
+```c++
+// A simple example using an object pointer.
+#include <iostream>
+using namespace std;
+class P_example {
+    int num;
+    public:
+    void set_num(int val) {num = val;}
+    void show_num();
+};
+
+void P_example::show_num()
+{
+    cout << num << "\n";
+}
+
+int main()
+{
+    P_example ob, *p; // declare an object and pointer to it
+    ob.set_num(1);    // access ob directly
+
+    ob.show_num();
+    p = &ob;       // assign p the address of ob
+    p->show_num(); // access ob using pointer
+
+    return 0;
+}
+
+```
