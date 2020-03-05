@@ -14,9 +14,13 @@ class className
         // Methods
 };
 ```
-**private**, **protected**, and **public** are the access specifiers of the class
+**private**, **protected**, and **public** are the access specifiers of the class. 
 
-### Simple class 
+By default, all items defined in a class are **private**. 
+
+An object is created when a variable of a class is declared. 
+
+### Example: Basic class for Complex Number 
 
 ```c++
 class complex {
