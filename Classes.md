@@ -73,6 +73,118 @@ There are four types of constructors:
 - Copy constructor
 
 
+## Overloading Constructors
+
+To overload a class’s constructor, simply declare the various forms it will take and define each action relative to these forms. 
+
+
+Example:
+
+```c++
+// Use overloaded constructors.
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+class timer{
+    private:
+        int seconds;
+    
+    public:
+        
+        // Overloaded Constructors
+
+        // seconds specified as a string
+        timer(char *t) { seconds = atoi(t); }
+        // seconds specified as integer
+        timer(int t) { seconds = t; }
+        // time specified in minutes and seconds
+        timer(int min, int sec) { seconds = min*60 + sec; }
+        
+        void run();
+} ;
+
+void timer::run()
+{
+    clock_t t1;
+    t1 = clock();
+    
+    // dividing by CLOCKS_PER_SEC result in seconds 
+    while((clock()/CLOCKS_PER_SEC - t1/CLOCKS_PER_SEC) < seconds);
+    
+    cout << "\a"; // ring the bell
+}
+
+int main()
+{
+    timer a(10), b("20"), c(1, 10);
+
+    a.run(); // count 10 seconds
+    b.run(); // count 20 seconds
+    c.run(); // count 1 minute, 10 seconds
+    
+    return 0;
+}
+```
+
+The point of overloading constructors is to help programmers handle greater
+complexity by allowing objects to be constructed in the most natural manner relative to their specific use.
+
+
+## Assigning Objects
+
+- If both objects **are of the same type** (that is, both are objects of the same class), then one object may be assigned to another.
+
+- By default, when one object is assigned to another, a bitwise copy of the first object’s data is copied to the second.
+
+Example:
+
+```c++
+// Demonstrate object assignment.
+#include <iostream>
+using namespace std;
+
+class myclass {
+    int a, b;
+    
+    public:
+        void setab(int i, int j) { a = i, b = j; }
+        void showab();
+};
+void myclass::showab()
+{
+    cout << "a is " << a << '\n';
+    cout << "b is " << b << '\n';
+}
+
+int main()
+{
+    myclass ob1, ob2;
+    
+    ob1.setab(10, 20);
+    ob2.setab(0, 0);
+    
+    cout << "ob1 before assignment: \n";
+    ob1.showab();
+    
+    cout << "ob2 before assignment: \n";
+    ob2.showab();
+    
+    cout << '\n';
+    
+    ob2 = ob1; // assign ob1 to ob2
+    
+    cout << "ob1 after assignment: \n";
+    ob1.showab();
+    
+    cout << "ob2 after assignment: \n";
+    ob2.showab();
+    
+    return 0;
+}
+```
+
 ## Array of Objects
 
 Array of objects can be created in the same way that an array of any other data type is created. 
