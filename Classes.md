@@ -185,6 +185,77 @@ int main()
 }
 ```
 
+## Copy Constructor 
+
+Passing and returning objects to and from a fucntion can cause issues when there is memory in the heap being used by an object. When an object is returned from a function a **temporary** object is created automatically (object that holds the return value). The destruction of this object can cause unexpected behaviours in the program such as a crash. 
+
+**Remember** that when an object is passed to a function, a **bitwise copy** of that object is made and given to the function parameter. There are cases in which this identical copy (bitwise copy) is not desirable. **An Example** is when the object contains a pointer to allocate memory (e.g. `p = new int[size]`)
+
+The copy constructor only applies to initializations and does not apply to assignments.
+
+Common form of a copy constructor:
+
+```c++
+classname (const classname& obj){
+    //body of constructor
+}
+```
+
+### Example: Properly implementing copy constructor
+
+```c++
+// Use a copy constructor to construct a parameter.
+#include <iostream>
+#include <cstdlib>
+using namespace std;
+
+class myclass {
+    private:
+        int *p;
+    public:
+        myclass(int i); // normal constructor
+        myclass(const myclass &ob); // copy constructor
+        ~myclass();
+        int getval() { return *p; }
+};
+// Copy constructor.
+myclass::myclass(const myclass &obj)
+{
+    p = new int;
+    *p = *obj.p; // copy value
+    cout << "Copy constructor called.\n";
+}
+
+// Normal Constructor.
+myclass::myclass(int i)
+{
+    cout << "Allocating p\n";
+    p = new int;
+    *p = i;
+}
+
+myclass::~myclass()
+{
+    cout << "Freeing p\n";
+    delete p;
+}
+
+// This function takes one object parameter.
+void display(myclass ob)
+{
+    cout << ob.getval() << '\n';
+}
+
+int main()
+{
+    myclass a(10);
+    display(a);
+
+    return 0;
+}
+
+```
+
 ## Array of Objects
 
 Array of objects can be created in the same way that an array of any other data type is created. 
