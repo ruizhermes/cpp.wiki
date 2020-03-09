@@ -191,7 +191,7 @@ Passing and returning objects to and from a fucntion can cause issues when there
 
 **Remember** that when an object is passed to a function, a **bitwise copy** of that object is made and given to the function parameter. There are cases in which this identical copy (bitwise copy) is not desirable. **An Example** is when the object contains a pointer to allocate memory (e.g. `p = new int[size]`)
 
-The copy constructor only applies to initializations and does not apply to assignments.
+The copy constructor only applies to initializations and **does not apply** to assignments. 
 
 Common form of a copy constructor:
 
@@ -218,6 +218,7 @@ class myclass {
         ~myclass();
         int getval() { return *p; }
 };
+
 // Copy constructor.
 myclass::myclass(const myclass &obj)
 {
@@ -254,6 +255,47 @@ int main()
     return 0;
 }
 
+```
+
+Keep in mind that the **copy constructor** is invoke when a temporary object is created as a result of a function **returning and object**. Refer to the following example.
+
+### Example Copy constructor called with temporary objects
+
+```c++
+/* Copy constructor is called when a temporary object
+is created as a function return value.
+*/
+#include <iostream>
+using namespace std;
+
+class myclass {
+    
+    public:
+    myclass() { cout << "Normal constructor.\n"; }
+    myclass(const myclass &obj) { cout << "Copy constructor.\n"; }
+};
+
+myclass f()
+{
+    myclass ob; // invoke normal constructor
+    return ob;  // implicitly invoke copy constructor
+}
+int main()
+{
+
+    myclass a; // invoke normal constructor
+    a = f();   // invoke copy constructor
+    
+    return 0;
+}
+
+```
+Output:
+
+```
+Normal constructor.
+Normal constructor.
+Copy constructor.
 ```
 
 ## Array of Objects
