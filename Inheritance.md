@@ -2,7 +2,83 @@
 
 ## Classes and Inheritance
 
-### Example 1: Simple example of class inheritance 
+The general form for inheritance is:
+
+```
+class dervied-class : access base-class{
+    // body of new class
+}
+```
+
+where **access** determines the status of the base-class members inside the derived class. If the **access specifier** is not used then it is **private** by default. The access specifier is one of the folloiwing:
+
+| access specifier | Meaning |
+|------------------|-------------|
+| **public** | all public members of the base class will also be public members of the derived class. Yet the **derived-class** has not access to private members of the base-class. | 
+|**private** | All public members of the **base-class** become private members of the **derived-class** |
+|**protected**| The protected specifier makes members of the base class become **protected** in the derived class, this means that protected elements will not be accessible outside the scope of the derived class ( such as in **main( )** ) |
+
+
+## Access Specifier 
+
+```c++
+class Base{
+    private:
+        int a;
+    protected:
+        int b;
+    public: 
+        int c;
+};
+
+class Derived : Base {
+    public:
+        void funDerived(){
+            a = 1;  // This cannot be accessed
+            b = 2;  // OK to access
+            c = 3;  // OK to access
+        }
+};
+
+int main(){
+    Base obj;
+
+    obj.a = 15;   // Can't be access
+    obj.b = 20;   // Can't be access
+    obj.c = 45;   // OK to access   
+
+    return 0;
+}
+```
+
+### Access Specifier Accessing Table
+| | Private | Protected | Public |
+|---|:-:|:-:|:-:|
+|inside class |  OK | OK | OK |
+|inside derived class | ---------  | OK | OK |
+| object |--------- | ---------| OK |   
+## Inheriting Multiple Base Classes
+
+It is possible for a derived class to inherit from two or more classess. This is implemented as follow:
+```c++
+
+class Base1{
+    // content 
+};
+
+class Base2{
+    //content
+};
+
+class Derived : public Base1, public Base2{
+    //content
+};
+
+```
+
+
+
+### Example: Class inheritance 
 
 This example does not implement **constructors**
 ```c++
@@ -109,8 +185,132 @@ video Game: Street Fighter 3
 Console   : Play Station 4
 ```
 
+# Constructors and Destructors in Inheritance
 
-### Example 2: Simple example of class inheritance with Constructors
+Two questions arise with constructors and destructors in inheritance. (1) **When are base class and derived class constructor and destructor called?** and (2) **How can parameters be passed to a base-class constructor?**
+
+
+### Example
+
+```C++
+#include <iostream>
+using namespace std;
+
+class Base{
+    public:
+        Base(){
+            cout << "Default Base Class constructor " << endl;
+        }
+        Base(int x){
+            cout << "Parameter of Base Class: " << x << endl; 
+        }
+};
+
+class Derived : public Base{
+    
+    public:
+        Derived(){
+            cout << "Default Derived Class Constructor" << "\n";
+        }
+        Derived(int a){
+            cout << "Parameter of Derived Class: " << a << endl;
+        }
+};
+```
+
+### Understanding constructor calls 
+
+**case 1**
+```c++
+int main(){
+
+    Derived d;
+
+    return 0;
+}
+```
+Ouput:
+```
+Default Base Class Constructor 
+Default Derived Class Constructor
+```
+
+In this example the order in which the constructors are called are: 
+1. Base class default constructor is called first, then
+2. Derived class default constructor is called second
+
+**case 2**
+```c++
+int main(){
+
+    Derived d(10);
+
+    return 0;
+}
+```
+output:
+```
+Default Base Class Constructor 
+Parameter of Derived Class: 10
+```
+
+In **case 2** the call order for the constructors is:
+
+1. Base Class default constructor is called first, then
+2. Parameterized Derived Class constructor is called
+
+In general when an object of a derived class is created, the base-class constructor is called first, followed by the constructor of the derived class. When the **derived object** is **destroyed**, its destructor is called first, followed by the destructor of the base class. 
+
+
+### How do we call the parameterized constructor of the base-class?
+
+In order to call the parameterized constructor of the **base-class** the following **constructor** sinxtax is used in the derived class:
+
+```
+Derived-constructor(derived-class-parms, base-class-parms) : Base-class1(arg-list),
+                                                             Base-class2(arg-list),
+                                                             Base-classN(arg-list)
+{
+    // content of derived constructor
+}
+```
+Using the same example above we implement the following constructor in `class Derived` as follow:
+
+```c++
+Derived(int a, int x) : Base(x){
+    cout << "Parameter of Derived Class: " << a << endl;
+}
+```
+
+Using the new parameterized constructor
+
+```c++
+Derived d3(10, 20);
+```
+
+will generate the following output:
+
+```
+Parameter of Base Class: 20
+Parameter of Derived Class: 10
+```
+
+Notice that in the derived constructor, the **base-class** constructor is called with ` : Base(x)` where `x` is the parameter for the **base-class parameterized** constructor. 
+
+As it is observed from the output of the program the constructor calls are done as:
+1. Parameterized constructor of **derived-class** is called `Derived(int a, int x) : Base(x)` but not executed
+2. Then, the **base-class** parameterized constructor is called `Base(int x)`
+3. After the **base-class** parameterized constructor is executed, it returns to call the **derived-class** parameterized constructor. 
+
+**In general**, the constructor of the **derived-class** must declare the parameter(s) that its class requires, as well as any requred by the **base-class**. 
+
+It is important to understand that arguments to a base-class constructor are passed via arguments to the derived class' constructor. **Therefore**, even if a derived-class' constructor **does not use** any arguments, it still **MUST DECLARE** one or more arguments if the base-class takes one or more arguments. 
+
+
+
+
+
+### Example: Class inheritance with Constructors
 
 ```c++
 #include <iostream>
@@ -287,3 +487,12 @@ Video Game  : Street Figther 3
 Console     : XBox 2
 ```
 
+# Types of Inheritance
+1. Simple / Single
+2. Hierarchical 
+3. Multi-level 
+4. Multiple 
+
+### Ambiguity when Inherting 
+
+# Virtual Functions and Polymorphism
