@@ -494,7 +494,7 @@ Console     : XBox 2
 
 2. Hierarchical 
 
-[[images/Inheritance/Simple_Single_Inheritance.png]]
+[[images/Inheritance/Hirarchical_Inheritance.png]]
 
 3. Multi-level 
 4. Multiple 
