@@ -489,6 +489,7 @@ Console     : XBox 2
 
 # Types of Inheritance
 1. Simple / Single
+[[images/inheritance/Simple_Single_Inheritance.png]]
 2. Hierarchical 
 3. Multi-level 
 4. Multiple 
