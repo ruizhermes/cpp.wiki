@@ -500,4 +500,3 @@ Console     : XBox 2
 4. Multiple 
 
 ### Ambiguity when Inherting 
-# Virtual Functions and Polymorphism
