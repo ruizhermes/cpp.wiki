@@ -221,6 +221,7 @@ Once a function is declared as **virtual**, it stays virtual not matter how many
 
 ```c++
 // Derive from first_d, not base.
+// who() is defined in the base-class as virtual
 class second_d : public first_d {
     public:
         void who() { // define who() relative to second_d
@@ -319,6 +320,40 @@ Rectangle with dimensions 10 x 5 has an area of 50.
 Circle with radius 9 has an area of 254.34.
 ```
 
+**Example** 
+
+In this example **IF** function `get_price()` is not declared `virtual` in the base-class, then when it is called by the `derived-class` object will produce the wrong calculation. 
+```c++
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+class HotelRoom {
+public:
+    HotelRoom(int bedrooms, int bathrooms) 
+    : bedrooms_(bedrooms), bathrooms_(bathrooms) {}
+    
+    virtual int get_price() {
+        return 50*bedrooms_ + 100*bathrooms_;
+    }
+private:
+    int bedrooms_;
+    int bathrooms_;
+};
+
+class HotelApartment : public HotelRoom {
+public:
+    HotelApartment(int bedrooms, int bathrooms) 
+    : HotelRoom(bedrooms, bathrooms) {}
+
+    int get_price() {
+        return HotelRoom::get_price() + 100;
+    }
+};
+```
+
+
 
 ## Pure Virtual Functions and Abstract Classes
 
@@ -336,7 +371,12 @@ By declaring a virtual function as pure, you force any derived class to define i
 
 #### Abstract Class
 - has at least one pure virtual function
-- One important feature: **there can be not objects of that class**
+- One important feature: **there can be not objects of that class** but
+- We can create a pointer of an abstract class to **achieve polymorphism** 
+     ```c++
+        Base *ptr = new Derive();
+        ptr -> fun();
+    ```
 - It must be used only as a base that other classes will inherit 
 - The reason it cannot be used to declared an object of its own is:
     - one or more of its function have not definition. 
