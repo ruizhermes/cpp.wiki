@@ -41,9 +41,9 @@
     - Can be both singly or doubly linked list
     - Last node pointer points to the first node
 
-## Building Block 
+## Singly Linked List 
 
-- The building block for a linked list is the node 
+- The building block for a linked list is the node (green elements in the image below) 
 - A singly linked list is described in the image below
 
 ![linked list](images/linkedList/linkedList_01.png)
