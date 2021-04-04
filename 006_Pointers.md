@@ -164,7 +164,7 @@ p1 = str;
 - Access the elements of the **str** array, can be performed for example by `*(p1+4)` notation, where **4** is added to the pointer to access the 5th element of the array. 
 - Pointer arithmetic can sometimes be faster than array indexing.
 
-**INDIXING A POITNER**
+### INDIXING A POITNER
 
 In C++, it is possible to index a pointer as if it were an array. 
 
@@ -213,4 +213,97 @@ This memory is in the **heap** and needs to be freed.
     
     delete []p2; //freeing the memory used by pointer p2
     p = nullptr;
+```
+
+## Some Problems Using Pointers
+
+There are 3 common mistakes a programmer might do when working with pointers:
+
+1. **Uninitialized Pointer**
+2. **Memory Leak**
+3. **Dangling Pointer**
+
+### 1. Uninitilized Pointer
+
+When using uninitialized pointer we potentially can ge a run-time error. The following example explains this
+
+```c++
+int *p;
+
+*p = 25;
+```
+In this case we can see that the pointer is being used without initializing it first. This is an invalid and source of error. The pointer `*p` has some memory that could be garbage or that is not part of the program.
+
+There are 3 ways that we can correct this:
+
+1. If a variable already exist then initialized the pointer to point to that variable
+    ```c++
+    int x = 10;
+    int *p;
+
+    p = &x;
+    ```
+
+2. If we know the address for that pointer, we can directly assign the address to the pointer
+    ```c++
+    int *p;
+    p = (int *)0x4F32
+    ```
+
+3. Dynamically allocating and assign to the pointer
+    ```c++
+    int *p;
+    p = new int[5];
+    ```
+
+With either of the initialization methods, there will not be a **run-time** error and writing the following statement will be valid.
+
+```c++
+cout << *p << endl;
+```
+
+### 2. Memory Leak
+
+This happens when we allocate memory in the heap and we do not de-allocate that memory. Then this is consired as a **memory leak**.
+
+If we continue allocating memory and not freeing that memory then at one point we might run out of memory. The following code snipet shows how to do this.
+
+```c++
+int *p = new int[5];
+
+// some code using the array pointer
+
+
+delete [] p; //de-allocating the memory
+p = NULL;
+// or the following assignments
+p = 0;
+p = nullptr;
+```
+
+The logic in the snipet above is that after using the allocated memory, one needs to delete that memory `delete []p` and then assign the pointer to **NULL, or 0, or nullptr**
+
+
+### 3. Dangling Pointer
+
+This situation will generate a run-time error. The source of this error is caused when there is function that takes a pointer as its only or one of its arguments and deletes the allocated memory, which is used by the pointer in the main function. 
+
+When the control returns to the calling function (main in the snipet below), and we try to access the pointer in main then a run-time error will occur, because the pointer in the main function is trying to access memory that has been deleted.
+
+```c++
+void fun(int *q){
+    // do something with the pointer q
+
+
+    delete []q;
+}
+
+void main(){
+
+    int *p = new int[5];
+
+    fun(p)
+
+    cout << *p << cout::endl; // run-time error. Memory has been deleted by fun
+}
 ```
