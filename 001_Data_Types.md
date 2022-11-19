@@ -1,5 +1,6 @@
 # Variables and Types
 
+## Variables
 Every name and every expression has a type that determines the operations that may be performed on it. 
 
 Ex:
