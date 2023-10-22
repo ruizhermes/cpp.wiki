@@ -1,6 +1,10 @@
-An array is a fundamental way of representing a sequence of objects in memory. An array can be allocated statically, on the **stack**, or on the **heap memory**. 
+An array is a fundamental way of representing a sequence of objects in memory. An array can be allocated statically on the **stack**, or in the **heap memory**. 
 
-An array of elements of type **char** can be declared like:
+The elements of an array are of the same data type. For example if an array of integers is declared, then not floats or chars elements are allowed in the array. 
+
+### Example
+
+Declaring an array of elements of type **char** :
 
 ```c++
 char v[6];    // array of 6 characters
@@ -58,8 +62,8 @@ In example 2 a **reference** is used **(auto& x)**. Keep in mind that a **refere
 **Initialization:**
 ```c++
 dataType Name[row_size][col_size] = { {row1_init}, {row2_init} };
+dataType Name[][col_size]         = { {row1_int }, {row2_int},..., {rowN_init}};
 dataType Name[row_size][col_size] {};
-dataType Name[][col_size] = { {row1_int }, {row2_int},..., {rowN_init}};
 ```
 
 In the last array declaration (above), the compiler decides the size of the first dimension (left most) from the set of initializing values. This is seen in the second example below, where the compiler will set the first dimension size equal to 4 (`iArray2D[][3] ==> iArray[4][3]`)
