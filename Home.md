@@ -1,4 +1,4 @@
-# Welcome to the C_plus_plus wiki!
+# Welcome to the CPP wiki!
 
 This wiki is a basic source for C++ programming and concepts.
 
