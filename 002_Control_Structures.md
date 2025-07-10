@@ -106,11 +106,99 @@ Loops are used to repeat a block of code multiple times under certain conditions
 
 ### 3.1. for Loop
 
-Used when the number of iterations is known.
+Used when the number of iterations is known. There are several ways to implement a for loop in C++:
+
+1. Standard for loop
 
 ```cpp
 for (int i = 1; i <= 5; i++) {
     cout << "Iteration " << i << endl;
+}
+```
+
+2. for loop with custom step size
+
+```cpp
+for (int i = 0; i <= 10; i += 2) {
+    cout << i << " ";
+}
+```
+
+3. for loop in reverse order
+
+```cpp
+for (int i = 5; i > 0; i--) {
+    cout << "Countdown: " << i << endl;
+}
+```
+
+4. for loop with omitted initialization
+
+```cpp
+int i = 1;
+for (; i <= 5; i++) {
+    cout << i << endl;
+}
+```
+
+5. for loop with omitted condition
+
+```cpp
+for (int i = 1;; i++) {
+    if (i > 5) break;
+    cout << i << endl;
+}
+```
+
+6. for loop with omitted increment
+
+```cpp
+for (int i = 1; i <= 5;) {
+    cout << i << endl;
+    i++;
+}
+```
+
+7. Infinite for loop (use with caution)
+
+```cpp
+for (;;) {
+    cout << "This runs forever" << endl;
+    break; // to prevent infinite loop in this example
+}
+```
+
+8. Range-based for loop (C++11 and later)
+
+Useful for iterating over elements in a container like arrays, vectors, or lists.
+
+```cpp
+#include <vector>
+#include <iostream>
+using namespace std;
+
+
+vector<int> nums = {1, 2, 3, 4, 5};
+for (int num : nums) {
+    cout << num << " ";
+}
+```
+
+9. Range-based for loop with references (to avoid copies)
+
+```cpp
+vector<int> nums = {1, 2, 3, 4, 5};
+for (int& num : nums) {
+    num *= 2;
+}
+```
+
+10. Range-based for loop with const references
+
+```cpp
+const vector<string> names = {"Alice", "Bob", "Charlie"};
+for (const string& name : names) {
+    cout << name << endl;
 }
 ```
 
