@@ -63,7 +63,7 @@ Why is this useful? It lets you organize code, especially in bigger projects whe
 
 Parameters are like labeled containers that hold the values a function needs to work with. When calling a function, you provide values (called **arguments**) to fill those slots.
 
-### a. Pass by Value
+### 3.1 Pass by Value
 
 The function gets a **copy** of the argument. Changes to the parameter inside the function do **not** affect the original value.
 
@@ -75,13 +75,61 @@ void modify(int x) {
 
 Use this when you don't want the original value to be changed.
 
-### b. Pass by Reference
+### 3.2 Pass by Reference
 
-The function receives a **reference** (an alias) to the original variable. Any change inside the function affects the original value.
+The function receives a **reference** (an alias) to the original variable. Any change inside the function affects the original value in the `main` function.
+
+Call by reference is used when when the parameter passed to the function need to be modified. Also, when having functions with parameters called by reference, aviod writing complex logic because the code is copied in the main function block, hence if called multiple times then the function code is copied that many times.
+
+When call-by-reference function is used, the function automatically becomes an **in-line function**
+
+**Call-by-Reference Function Structure**
 
 ```cpp
-void modify(int& x) {
-    x = 100;  // Changes the original value
+return_type function_name(paramter_type &variable_name,...) {
+    // function body
+    return value; // if return_type is not void
+}
+```
+
+**Example**
+
+```cpp
+#include <iostream>
+
+void changeVariable(int& x);
+void swap(int& x, int& y);
+
+int main()
+{
+
+    int x = 10;
+    int y = 20;
+
+    std::cout <<"Before x = " << x << std::endl;
+    changeVariable(x);
+    std::cout << "After x = " << x << std::endl;
+
+    std::cout << "Swapping Variables" << std::endl;
+    std::cout << "Before swap x = " << x << " y = " << y << std::endl;
+    swap(x, y);
+    std::cout << "After swap  x = " << x << " y = " << y << std::endl;
+
+
+    return 0;
+}
+
+void swap(int& x, int& y)
+{
+    int temp;
+    temp = y;
+    y = x;
+    x = temp;
+}
+
+void changeVariable(int& x)
+{
+    x = 2; // Changes the variable value to 2
 }
 ```
 
@@ -103,7 +151,7 @@ Pointers are powerful but require more careful handling.
 
 ## 4. Default Arguments
 
-Sometimes, you want a function to work even if the caller doesn't provide all arguments. You can set default values:
+Sometimes, you want a function to be flexible and still work even if not all the inputs (arguments) are provided by the person or part of the program calling it. In C++, you can assign default values to one or more of the function's parameters. This means if a value is not provided when the function is called, the function will automatically use the default value instead. This helps make your code easier to use and avoids forcing the caller to always provide every argument.
 
 ```cpp
 void greet(string name = "Guest") {
@@ -206,9 +254,9 @@ In this example, we're doing two important things:
 
 2. We then use `funcPtr` to call the `multiply` function indirectly, just like you would call the function directly. So `funcPtr(2, 3)` is the same as calling `multiply(2, 3)`, which returns `6`.
 
-This approach lets us treat functions like data—we can store them in variables, pass them around, and call them when needed. This is very useful when we want our code to choose what function to use at **runtime**, based on user input or other logic.
+This approach lets us treat functions like data — we can store them in variables, pass them around, and call them when needed. This is very useful when we want our code to choose what function to use at **runtime**, based on user input or other logic.
 
-### Use Cases:
+### Function Pointer Use Cases:
 
 - **Callback Mechanisms:** You can pass a function pointer to another function, enabling it to call back the function.
 - **Dynamic Function Selection:** In programs that require multiple processing strategies, function pointers allow you to dynamically choose the processing function at runtime.
